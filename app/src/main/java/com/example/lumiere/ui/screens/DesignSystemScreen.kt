@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,7 +31,9 @@ data class ColorTokenItem(
 )
 
 @Composable
-fun DesignSystemScreen() {
+fun DesignSystemScreen(
+    onOpenMenu: () -> Unit
+) {
     val colorTokens = listOf(
         ColorTokenItem("Background Canvas", "#FFFCF0", BackgroundCanvas, "Ivory backdrop, non-emissive comfort", true),
         ColorTokenItem("Surface Layer", "#FFFFFF", SurfaceContainerLowest, "Pure optic white for cards & bubbles", true),
@@ -44,13 +49,65 @@ fun DesignSystemScreen() {
         ColorTokenItem("Secondary Fixed Dim", "#FCB973", SecondaryFixedDim, "Radiant orb mid emotional aura", true)
     )
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(BackgroundCanvas),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp)
-    ) {
+    Scaffold(
+        containerColor = BackgroundCanvas,
+        topBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .shadow(2.dp, CircleShape, spotColor = Color(0x14191B23))
+                            .background(SurfaceContainerLowest, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Palette,
+                            contentDescription = null,
+                            tint = PrimaryContainer,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Text(
+                        text = "Design Tokens",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DeepSlate
+                    )
+                }
+
+                IconButton(
+                    onClick = onOpenMenu,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(SurfaceContainerLowest, CircleShape)
+                        .shadow(2.dp, CircleShape, spotColor = Color(0x0A191B23))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = "Menu",
+                        tint = OnSurfaceVariant
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(BackgroundCanvas),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp)
+        ) {
         // Section: Header
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -330,4 +387,5 @@ fun DesignSystemScreen() {
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
+}
 }

@@ -11,7 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,8 +40,10 @@ enum class MessageSender {
 
 @Composable
 fun LumiereCompanionScreen(
-    onNavigateSettings: () -> Unit
+    onOpenMenu: () -> Unit = {},
+    onNavigateSettings: (() -> Unit)? = null
 ) {
+    val handleOpenMenu = onNavigateSettings ?: onOpenMenu
     val coroutineScope = rememberCoroutineScope()
     var inputText by remember { mutableStateOf("") }
     var isListening by remember { mutableStateOf(false) }
@@ -139,17 +141,17 @@ fun LumiereCompanionScreen(
                     }
                 }
 
-                // Settings / Info Action
+                // Menu Action
                 IconButton(
-                    onClick = onNavigateSettings,
+                    onClick = handleOpenMenu,
                     modifier = Modifier
                         .size(40.dp)
                         .background(SurfaceContainerLowest, CircleShape)
                         .shadow(2.dp, CircleShape, spotColor = Color(0x0A191B23))
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = "Showcase Settings",
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = "Menu",
                         tint = OnSurfaceVariant
                     )
                 }

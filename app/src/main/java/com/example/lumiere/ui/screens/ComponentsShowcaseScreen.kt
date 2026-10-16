@@ -21,7 +21,7 @@ import com.example.lumiere.ui.theme.*
 
 @Composable
 fun ComponentsShowcaseScreen(
-    onOpenModalSheet: () -> Unit
+    onOpenMenu: () -> Unit
 ) {
     var buttonFeedback by remember { mutableStateOf("Tap any button to test tactile feedback") }
     var selectedMoods by remember { mutableStateOf(setOf("Serene", "Reflective")) }
@@ -29,13 +29,65 @@ fun ComponentsShowcaseScreen(
     var customBubbleText by remember { mutableStateOf("Holding space for your thoughts.") }
     var cadenceSpeed by remember { mutableFloatStateOf(1.0f) }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(BackgroundCanvas),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp)
-    ) {
+    Scaffold(
+        containerColor = BackgroundCanvas,
+        topBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .shadow(2.dp, CircleShape, spotColor = Color(0x14191B23))
+                            .background(SurfaceContainerLowest, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Widgets,
+                            contentDescription = null,
+                            tint = PrimaryContainer,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Text(
+                        text = "Components",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DeepSlate
+                    )
+                }
+
+                IconButton(
+                    onClick = onOpenMenu,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(SurfaceContainerLowest, CircleShape)
+                        .shadow(2.dp, CircleShape, spotColor = Color(0x0A191B23))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = "Menu",
+                        tint = OnSurfaceVariant
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(BackgroundCanvas),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp)
+        ) {
         // Section: Header
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -323,11 +375,11 @@ fun ComponentsShowcaseScreen(
                     }
                 }
 
-                // Level 2 trigger
+                // Open menu trigger
                 LumierePrimaryButton(
-                    text = "Launch Level 3 Modal Sheet",
-                    icon = Icons.Default.Layers,
-                    onClick = onOpenModalSheet,
+                    text = "Open Navigation Menu",
+                    icon = Icons.Default.Menu,
+                    onClick = onOpenMenu,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -338,4 +390,5 @@ fun ComponentsShowcaseScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
+}
 }
